@@ -310,20 +310,46 @@
             padding: 1px 0px;
             margin-bottom: 0px;
         }
+        /* 各層編號 */
         .ms-num1 { grid-column: 1; }
         .ms-num2 { grid-column: 2; }
         .ms-num3 { grid-column: 3; }
-        .ms-content { grid-column: 4; }
-        .ms-content.ms-from-l1 { grid-column: 1 / 5; }
-        .ms-content.ms-from-l2 { grid-column: 2 / 5; }
-        .ms-content.ms-from-l3 { grid-column: 3 / 5; }
-        .ms-mark { grid-column: 5; text-align: center; white-space: nowrap; align-self: center; }
+        /* 內容區塊 */
+        .ms-content {
+            grid-column: 4;
+        }
+        /* 讓內容從「第一層」位置開始 (欄 1 至 4) */
+        .ms-content.ms-from-l1 {
+            grid-column: 1 / 5;
+        }
+        /* 讓內容從「第二層」位置開始 (欄 2 至 4) */
+        .ms-content.ms-from-l2 {
+            grid-column: 2 / 5;
+        }
+        /* 讓內容從「第三層」位置開始 (欄 3 至 4) */
+        .ms-content.ms-from-l3 {
+            grid-column: 3 / 5;
+        }
+        /* 右側分數 (欄位內置中) */
+        .ms-mark {
+            grid-column: 5;
+            text-align: center;
+            white-space: nowrap;
+            align-self: center;
+        }
 
-        .card-actions { display: flex; justify-content: flex-end; margin-top: 10px; gap: 8px; }
-        .btn-card { padding: 4px 10px; font-size: 10pt; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: all 0.2s; color: #475569; }
-        .btn-card:hover { background: #f1f5f9; }
+        .card-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px; gap: 6px; }
+        .btn-card { padding: 4px 8px; font-size: 10pt; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; transition: all 0.2s; color: #475569; }
+        .btn-card:hover:not(:disabled) { background: #f1f5f9; }
+        .btn-card:disabled { opacity: 0.35; cursor: not-allowed; }
         .btn-card.is-saved { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
         .btn-card.is-done { background: #f0fdf4; border-color: #86efac; color: #16a34a; }
+        .btn-card-copy { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+        .btn-card-copy:hover { background: #dbeafe !important; }
+        .btn-card-copy-teacher { border-color: #c4b5fd; background: #f5f3ff; color: #6d28d9; }
+        .btn-card-copy-teacher:hover { background: #ede9fe !important; }
+        .btn-card-remove { border-color: #e2e8f0; color: #64748b; }
+        .btn-card-remove:hover { background: #fee2e2 !important; border-color: #fca5a5; color: #dc2626; }
 
         .note-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 10pt; }
         .mistake-note-box { background: #fff5f5; border: 1px dashed #fca5a5; color: #991b1b; }
@@ -567,6 +593,7 @@
         
         let currentTargetQId = null;
         let currentTargetType = null;
+        let currentFilteredList = []; // 儲存當前篩選與排序後的題目列表，供上移/下移/移除使用
 
         /* 雙語字典數據 */
         const i18n = {
@@ -606,6 +633,12 @@
                 noResultPrompt: "沒有符合條件的題目。請嘗試更改篩選條件！",
                 mistakeNoteTitle: "📝 錯題筆記",
                 completedRecordTitle: "☑️ 完成紀錄",
+                copyQTooltip: "複製題目 (LaTeX 純文字)",
+                copyTeacherTooltip: "老師複製 (題目 + 題解 LaTeX 純文字)",
+                solutionHeader: "題解：",
+                moveUpTooltip: "上移題目",
+                moveDownTooltip: "下移題目",
+                removeCardTooltip: "從目前列表移除",
                 editNoteBtn: "✏️ 筆記",
                 editMistakeNoteBtn: "✏️ 錯題筆記",
                 removeCompletedBtn: "取消完成",
@@ -714,6 +747,12 @@
                 noResultPrompt: "No matching questions found. Try changing your filters!",
                 mistakeNoteTitle: "📝 Mistake Note",
                 completedRecordTitle: "☑️ Completion Record",
+                copyQTooltip: "Copy Question (LaTeX Plain Text)",
+                copyTeacherTooltip: "Teacher Copy (Question + Solution LaTeX Plain Text)",
+                solutionHeader: "Solution:",
+                moveUpTooltip: "Move Up",
+                moveDownTooltip: "Move Down",
+                removeCardTooltip: "Remove from current list",
                 editNoteBtn: "✏️ Note",
                 editMistakeNoteBtn: "✏️ Mistake Note",
                 removeCompletedBtn: "Undo Completed",
@@ -791,7 +830,11 @@
         function toggleLanguage() {
             currentLang = (currentLang === 'tc') ? 'en' : 'tc';
             updateUIStrings();
-            applyFilter(true);
+            if (currentFilteredList.length > 0) {
+                renderQuestionList(window.scrollY);
+            } else {
+                applyFilter(true);
+            }
         }
 
         function updateUIStrings() {
@@ -1001,7 +1044,11 @@
             }
 
             closeModal();
-            applyFilter(true);
+            if (currentFilteredList.length > 0) {
+                renderQuestionList(window.scrollY);
+            } else {
+                applyFilter(true);
+            }
         }
 
         /* 手機適用：純文字 匯出/匯入 功能 */
@@ -1055,7 +1102,11 @@
                         saveStorageData(STORAGE_COMPLETED, data.completed || {});
                         alert(i18n[currentLang].importSuccess);
                         closeModal();
-                        applyFilter(true);
+                        if (currentFilteredList.length > 0) {
+                            renderQuestionList(window.scrollY);
+                        } else {
+                            applyFilter(true);
+                        }
                     }
                 } else {
                     alert(i18n[currentLang].invalidFormat);
@@ -1070,7 +1121,10 @@
                 const mistakes = getStorageData(STORAGE_MISTAKES);
                 delete mistakes[qId];
                 saveStorageData(STORAGE_MISTAKES, mistakes);
-                applyFilter(true);
+                if (isMistakeOnlyMode) {
+                    currentFilteredList = currentFilteredList.filter(q => q.id !== qId);
+                }
+                renderQuestionList(window.scrollY);
             }
         }
 
@@ -1079,7 +1133,10 @@
                 const completed = getStorageData(STORAGE_COMPLETED);
                 delete completed[qId];
                 saveStorageData(STORAGE_COMPLETED, completed);
-                applyFilter(true);
+                if (isCompletedOnlyMode) {
+                    currentFilteredList = currentFilteredList.filter(q => q.id !== qId);
+                }
+                renderQuestionList(window.scrollY);
             }
         }
 
@@ -1102,6 +1159,150 @@
             const cBtn = document.getElementById('completedModeBtn');
             if(isMistakeOnlyMode) mBtn.classList.add('active'); else mBtn.classList.remove('active');
             if(isCompletedOnlyMode) cBtn.classList.add('active'); else cBtn.classList.remove('active');
+        }
+
+        /* 列表項目順序調整與移除功能 */
+        function moveQuestion(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= currentFilteredList.length) return;
+            const temp = currentFilteredList[index];
+            currentFilteredList[index] = currentFilteredList[newIndex];
+            currentFilteredList[newIndex] = temp;
+            renderQuestionList(window.scrollY);
+        }
+
+        function removeQuestionFromList(index) {
+            currentFilteredList.splice(index, 1);
+            renderQuestionList(window.scrollY);
+        }
+
+        /* 複製題目與題解純文字（保留 LaTeX 原始碼，分題編號後以 Tab 分隔，分數標籤前以 Tab 分隔） */
+        function formatContentForWord(rawHtml) {
+            if (!rawHtml) return '';
+
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = rawHtml;
+
+            // 移除 clearfix 空白標籤
+            tempDiv.querySelectorAll('.q-clearfix').forEach(el => el.remove());
+
+            // 處理結構化題行 (.q-line)，確保分題編號 (.q-label) 後方與分數標籤 (.marks) 前方均以 Tab 分隔
+            tempDiv.querySelectorAll('.q-line').forEach(line => {
+                const labelEl = line.querySelector('.q-label');
+                const contentEl = line.querySelector('.q-text-content');
+                const marksEl = line.querySelector('.marks');
+
+                if (labelEl && contentEl) {
+                    const labelText = labelEl.textContent.trim();
+                    let marksText = '';
+                    if (marksEl) {
+                        marksText = '\t' + marksEl.textContent.trim();
+                        marksEl.remove();
+                    }
+                    const contentText = contentEl.textContent.trim();
+                    const prefix = labelText ? `${labelText}\t` : '';
+                    line.replaceWith(`\n${prefix}${contentText}${marksText}\n`);
+                }
+            });
+
+            // 處理題解表格行 (.ms-row)
+            tempDiv.querySelectorAll('.ms-row').forEach(row => {
+                const parts = [];
+                ['.ms-num1', '.ms-num2', '.ms-num3'].forEach(sel => {
+                    const el = row.querySelector(sel);
+                    if (el && el.textContent.trim()) {
+                        parts.push(el.textContent.trim());
+                    }
+                });
+                const contentEl = row.querySelector('.ms-content');
+                if (contentEl && contentEl.textContent.trim()) {
+                    parts.push(contentEl.textContent.trim());
+                }
+                const markEl = row.querySelector('.ms-mark');
+                if (markEl && markEl.textContent.trim()) {
+                    parts.push(markEl.textContent.trim());
+                }
+                row.replaceWith(`\n${parts.join('\t')}\n`);
+            });
+
+            // 處理剩餘單獨的 .marks 分數標籤，前方加入 Tab 分隔
+            tempDiv.querySelectorAll('.marks').forEach(m => {
+                m.replaceWith(`\t${m.textContent.trim()}`);
+            });
+
+            // 將 <br> 轉為換行，塊級元素前後補換行
+            tempDiv.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+            tempDiv.querySelectorAll('div, p').forEach(block => {
+                block.prepend('\n');
+                block.append('\n');
+            });
+
+            // 取得純文字（自動解碼 HTML 實體，並完整保留 $...$ LaTeX 語法）
+            let text = tempDiv.textContent || '';
+
+            // 逐行清理與智能分題編號 / 分數標籤 Tab 格式化
+            const lines = text.split('\n').map(line => {
+                let cleaned = line.trim();
+                if (!cleaned) return '';
+
+                // 若該行以常見分題編號開頭（例如 (a), (b), (i), (ii), (1), 1., A., B., C., D.）且後方未有 Tab，將空白轉為 \t
+                cleaned = cleaned.replace(/^(\([a-zA-Z0-9]+\)|[A-D]\.|[0-9]+\.)[ \t]+/, '$1\t');
+
+                // 若同一行內包含橫向排列的選擇題選項（例如 "A. xxx   B. yyy"），將選項前的多餘空白轉為 Tab
+                cleaned = cleaned.replace(/[ \t]{2,}([B-D]\.)[ \t]*/g, '\t$1\t');
+
+                // 若行末含有純文字分數標籤（例如 "(3 marks)" 或 "(3 分)"）且前方沒有 Tab，在分數標籤前方補上 \t
+                cleaned = cleaned.replace(/[ \t]*(\(\d+\s*(?:marks?|分)\))$/i, '\t$1');
+
+                return cleaned;
+            }).filter(line => line !== '');
+
+            return lines.join('\n');
+        }
+
+        function copyQuestionPlainText(index, btnEl, includeSolution = false) {
+            const q = currentFilteredList[index];
+            if (!q) return;
+
+            const rawContent = getTextByLang(q.content);
+            let formattedText = formatContentForWord(rawContent);
+
+            if (includeSolution) {
+                const rawSolution = getTextByLang(q.solution);
+                const formattedSolution = formatContentForWord(rawSolution);
+                if (formattedSolution) {
+                    formattedText += `\n\n${i18n[currentLang].solutionHeader}\n${formattedSolution}`;
+                }
+            }
+
+            const showFeedback = () => {
+                const originalHtml = btnEl.innerHTML;
+                btnEl.innerHTML = '✅';
+                setTimeout(() => {
+                    btnEl.innerHTML = originalHtml;
+                }, 1200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(formattedText).then(showFeedback).catch(() => {
+                    fallbackCopyText(formattedText);
+                    showFeedback();
+                });
+            } else {
+                fallbackCopyText(formattedText);
+                showFeedback();
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
         }
 
         function applyFilter(keepScroll = false, minimize = true) {
@@ -1143,6 +1344,7 @@
             const list = document.getElementById('list');
 
             if (!isMistakeOnlyMode && !isCompletedOnlyMode && isNoCondition) {
+                currentFilteredList = [];
                 list.innerHTML = `<p style="text-align:center; color:#777; margin-top:50px;">${i18n[currentLang].noConditionPrompt}</p>`;
                 return;
             }
@@ -1174,7 +1376,7 @@
 
             filtered.sort((a, b) => {
                 if (sortBy === 'year-desc') return parseInt(b.year) - parseInt(a.year);
-                if (sortBy === 'year-asc') return parseInt(a.year) - parseInt(a.year);
+                if (sortBy === 'year-asc') return parseInt(a.year) - parseInt(b.year);
                 if (sortBy === 'type') return a.type.localeCompare(b.type);
                 if (sortBy === 'diff-asc') return (a.difficulty || 0) - (b.difficulty || 0);
                 if (sortBy === 'diff-desc') return (b.difficulty || 0) - (a.difficulty || 0);
@@ -1186,12 +1388,22 @@
                 return 0;
             });
 
-            if(filtered.length === 0) {
-                list.innerHTML = `<p style="text-align:center; color:#999; margin-top:50px;">${i18n[currentLang].noResultPrompt}</p>`;
+            currentFilteredList = filtered;
+            await renderQuestionList(targetScrollY);
+        }
+
+        async function renderQuestionList(targetScrollY = 0) {
+            const list = document.getElementById('list');
+            const mistakes = getStorageData(STORAGE_MISTAKES);
+            const completed = getStorageData(STORAGE_COMPLETED);
+            const lang = i18n[currentLang];
+
+            if (currentFilteredList.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color:#999; margin-top:50px;">${lang.noResultPrompt}</p>`;
                 return;
             }
 
-            list.innerHTML = filtered.map(q => {
+            list.innerHTML = currentFilteredList.map((q, idx) => {
                 const mInfo = mistakes[q.id];
                 const cInfo = completed[q.id];
                 const isSaved = !!mInfo;
@@ -1200,6 +1412,9 @@
                 const contentText = getTextByLang(q.content);
                 const hintText = getTextByLang(q.hint);
                 const solutionText = getTextByLang(q.solution);
+
+                const isFirst = idx === 0;
+                const isLast = idx === currentFilteredList.length - 1;
 
                 return `
                 <div class="question-card ${isDone ? 'is-completed' : ''}">
@@ -1223,31 +1438,37 @@
 
                     ${isSaved ? `
                         <div class="note-box mistake-note-box">
-                            <div class="note-header"><span>${i18n[currentLang].mistakeNoteTitle}</span><span>${mInfo.time}</span></div>
+                            <div class="note-header"><span>${lang.mistakeNoteTitle}</span><span>${mInfo.time}</span></div>
                             <div style="white-space: pre-wrap;">${mInfo.note}</div>
                         </div>
                     ` : ''}
 
                     ${isDone ? `
                         <div class="note-box completed-note-box">
-                            <div class="note-header"><span>${i18n[currentLang].completedRecordTitle}</span><span>${cInfo.time}</span></div>
+                            <div class="note-header"><span>${lang.completedRecordTitle}</span><span>${cInfo.time}</span></div>
                             <div style="white-space: pre-wrap;">${cInfo.note}</div>
                         </div>
                     ` : ''}
 
                     <div class="card-actions">
+                        <button class="btn-card btn-card-copy" onclick="copyQuestionPlainText(${idx}, this, false)" title="${lang.copyQTooltip}">📋</button>
+                        <button class="btn-card btn-card-copy-teacher" onclick="copyQuestionPlainText(${idx}, this, true)" title="${lang.copyTeacherTooltip}">👩‍🏫</button>
+                        <button class="btn-card" onclick="moveQuestion(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="${lang.moveUpTooltip}">⬆️</button>
+                        <button class="btn-card" onclick="moveQuestion(${idx}, 1)" ${isLast ? 'disabled' : ''} title="${lang.moveDownTooltip}">⬇️</button>
+                        <button class="btn-card btn-card-remove" onclick="removeQuestionFromList(${idx})" title="${lang.removeCardTooltip}">🗑️</button>
+
                         ${isDone ? `
-                            <button class="btn-card is-done" onclick="addOrEditCompleted('${q.id}')">${i18n[currentLang].editNoteBtn}</button>
-                            <button class="btn-card" onclick="removeCompleted('${q.id}')">${i18n[currentLang].removeCompletedBtn}</button>
+                            <button class="btn-card is-done" onclick="addOrEditCompleted('${q.id}')">${lang.editNoteBtn}</button>
+                            <button class="btn-card" onclick="removeCompleted('${q.id}')">${lang.removeCompletedBtn}</button>
                         ` : `
                             <button class="btn-card" style="border: 1px solid #86efac;" onclick="addOrEditCompleted('${q.id}')">☑️</button>
                         `}
 
                         ${isSaved ? `
-                            <button class="btn-card is-saved" onclick="addOrEditMistake('${q.id}')">${i18n[currentLang].editMistakeNoteBtn}</button>
-                            <button class="btn-card" onclick="removeMistake('${q.id}')">${i18n[currentLang].removeMistakeBtn}</button>
+                            <button class="btn-card is-saved" onclick="addOrEditMistake('${q.id}')">${lang.editMistakeNoteBtn}</button>
+                            <button class="btn-card" onclick="removeMistake('${q.id}')">${lang.removeMistakeBtn}</button>
                         ` : `
-                            <button class="btn-card" style="border: 1px solid #fca5a5;"  onclick="addOrEditMistake('${q.id}')">📌</button>
+                            <button class="btn-card" style="border: 1px solid #fca5a5;" onclick="addOrEditMistake('${q.id}')">📌</button>
                         `}
                     </div>
                 </div>
