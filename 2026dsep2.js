@@ -425,7 +425,7 @@ A.\t只有 I 及 II<br>
 B.\t只有 I 及 III<br>
 C.\t只有 II 及 III<br>
 D.\tI、II 及 III
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `In the figure, the equations of the straight lines $L_1$ and $L_2$ are $ax + y = b$ and $cx + y = d$ respectively. It is given that $L_1$ and $L_2$ intersect at a point on the positive $x$-axis. Which of the following are true?
 <div class="q-mcms"><img src="img/2026dsep2q14.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 50%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 I.	$a < c$
@@ -437,7 +437,7 @@ A.	I and II only<br>
 B.	I and III only<br>
 C.	II and III only<br>
 D.	I, II and III
-</div>`
+</div><div style="clear: both;"></div>`
         },
         hint: {
           tc: `交點在正 $x$ 軸表示 $y=0$ 且 $x>0$，比較截距。`,
@@ -564,7 +564,7 @@ A.\t$222\\text{ cm}^2$。<br>
 B.\t$260\\text{ cm}^2$。<br>
 C.\t$279\\text{ cm}^2$。<br>
 D.\t$285\\text{ cm}^2$。
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `In the figure, $ABCD$ is a trapezium with $AB//DC$ and $AB:CD = 3:5$. Let $E$ be a point on $BD$ such that $BE:ED = 2:3$. It is given that $AB//EF$ and $AD//BF$. If the area of $\\Delta ABD$ is $225\\text{ cm}^2$, then the area of trapezium $CDEF$ is
 <div class="q-mcopt"><img src="img/2026dsep2q18.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 40%; margin-left: 15px; margin-bottom: 5px;">
 A.	$90\\text{ cm}^2$. <br>
@@ -626,7 +626,7 @@ A.\t$13\\text{ cm}$。<br>
 B.\t$15\\text{ cm}$。<br>
 C.\t$16\\text{ cm}$。<br>
 D.\t$20\\text{ cm}$。
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `In the figure, $ABCD$ is a rectangle. Let $E$ be a point on $BC$. $AB$ produced and $DE$ produced meet at the point $F$. If $AB = 3\\text{ cm}$, $BE = 12\\text{ cm}$ and $CE = 4\\text{ cm}$, then $EF =$
 <div class="q-mcopt"><img src="img/2026dsep2q20.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 50%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 A.	$5\\text{ cm}$. <br>
@@ -688,7 +688,7 @@ A.\t$p=r$<br>
 B.\t$q=90^\\circ$<br>
 C.\t$p+r=q$<br>
 D.\t$p+q+r=180^\\circ$
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `According to the figure, which of the following must be true?
 <div class="q-mcopt"><img src="img/2026dsep2q22.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 45%; margin-left: 15px; margin-bottom: 5px;">
 A.	$p+q=r$ <br>
@@ -791,7 +791,7 @@ A.\t$22^\\circ$。<br>
 B.\t$27^\\circ$。<br>
 C.\t$30^\\circ$。<br>
 D.\t$49^\\circ$。
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `In the figure, $O$ is the centre of the circle $PQRS$. $PR$ and $OQ$ intersect at the point $T$. If $\\angle POT = 82^\\circ$ and $\\angle PTQ = 104^\\circ$, then $\\angle QSR =$
 <div class="q-mcopt"><img src="img/2026dsep2q25.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 40%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 A.	$22^\\circ$. <br>
@@ -1246,14 +1246,14 @@ A.\t$39^\\circ$。<br>
 B.\t$56^\\circ$。<br>
 C.\t$62^\\circ$。<br>
 D.\t$72^\\circ$。
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `In the figure, $ABCD$ is a circle. $AC$ and $BD$ intersect at the point $E$. $BD$ is produced to the point $T$ such that $TC$ is tangent to the circle. It is given that $AB//TC$. If $\\angle AED = 85^\\circ$ and $\\angle CTE = 23^\\circ$, then $\\angle ADE =$
 <div class="q-mcopt"><img src="img/2026dsep2q38.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 65%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 A.	$39^\\circ$. <br>
 B.	$56^\\circ$. <br>
 C.	$62^\\circ$. <br>
 D.	$72^\\circ$. 
-</div>`
+</div><div style="clear: both;"></div>`
         },
         hint: {
           tc: `利用切線與弦的夾角、圓周角及平行線。`,
@@ -1277,14 +1277,14 @@ A.\t$22^\\circ$<br>
 B.\t$28^\\circ$<br>
 C.\t$30^\\circ$<br>
 D.\t$38^\\circ$
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `The figure shows the quadrilateral $STUV$, where $ST = 8\\text{ cm}$ and $SV = 5\\text{ cm}$. If $\\angle UTV = 30^\\circ$ and $\\angle TSU = \\angle TVU = 90^\\circ$, find $\\angle SUV$ correct to the nearest degree.
 <div class="q-mcopt"><img src="img/2026dsep2q39.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 45%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 A.	$22^\\circ$ <br>
 B.	$28^\\circ$ <br>
 C.	$30^\\circ$ <br>
 D.	$38^\\circ$
-</div>`
+</div><div style="clear: both;"></div>`
         },
         hint: {
           tc: `分拆直角三角形，用三角函數求角。`,
@@ -1308,14 +1308,14 @@ A.\t$\\dfrac{1}{3}$<br>
 B.\t$\\dfrac{2}{3}$<br>
 C.\t$\\dfrac{\\sqrt{2}}{4}$<br>
 D.\t$\\dfrac{2\\sqrt{2}}{3}$
-</div>`,
+</div><div style="clear: both;"></div>`,
           en: `The figure shows the right prism $ABCDEF$, where $AB:AC:AE=1:1:2$. Let $\\theta$ be the angle between the plane $ABC$ and the plane $BCE$. If $\\angle BAC=90^\\circ$, find $\\sin\\theta$.
 <div class="q-mcopt"><img src="img/2026dsep2q40.jpg" class="q-img" alt="題目附圖" style="float: right; max-width: 40%; margin-left: 15px; margin-bottom: 5px; overflow: hidden;">
 A.	$\\dfrac{1}{3}$ <br>
 B.	$\\dfrac{2}{3}$ <br>
 C.	$\\dfrac{\\sqrt{2}}{4}$ <br>
 D.	$\\dfrac{2\\sqrt{2}}{3}$
-</div>`
+</div><div style="clear: both;"></div>`
         },
         hint: {
           tc: `設邊長，求兩平面法向量或用線面角。`,
