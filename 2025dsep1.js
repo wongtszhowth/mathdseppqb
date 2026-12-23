@@ -49,8 +49,8 @@ questions.push(
         topic: ["Linear Equations in Two Unknowns", "Rates, Ratios and Proportions"],
         difficulty: 1,
         content: {
-            tc: `設 $m$ 及 $n$ 為兩數。 $2m$ 與 $3n$ 之和為 $999$ 而 $m$ 與 $n$ 之比為 $8:7$。 求 $n$。<span class="marks">(3分)</span>`,
-            en: `Let $m$ and $n$ be two numbers. The sum of $2m$ and $3n$ is $999$ while the ratio of $m$ to $n$ is $8:7$. Find $n$.<span class="marks">(3 marks)</span>`
+            tc: `設 $m$ 及 $n$ 為兩數。 $2m$ 與 $3n$ 之和為 $999$ 而 $m$ 與 $n$ 之比為 $8:7$。 求 $n$。<span class="marks">(3分)</span><div class="q-clearfix"></div>`,
+            en: `Let $m$ and $n$ be two numbers. The sum of $2m$ and $3n$ is $999$ while the ratio of $m$ to $n$ is $8:7$. Find $n$.<span class="marks">(3 marks)</span><div class="q-clearfix"></div>`
         },
         hint: {
             tc: `根據比例設 $m = 8k$ 及 $n = 7k$，或者建立聯立方程組。`,
