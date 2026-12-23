@@ -390,7 +390,7 @@ B.\t$131$。<br>
 C.\t$259$。<br>
 D.\t$515$。
 </div>`,
-          en: `Let $a_n$ be the $n$th term of a sequence. If $a_2 = 7$, $a_5 = 35$ and $a_{n+2} = 3a_{n+1} - 2a_n$ for any positive integer $n$, then $a_8 =$
+          en: `Let $a_n$ be the $n$th term of a sequence. If  $a_2 = 7$ ,  $a_5 = 35$  and  $a_{n+2} = 3a_{n+1} - 2a_n$  for any positive integer $n$, then $a_8 =$
 <div class="q-mcopt">
 A.	$67$. <br>
 B.	$131$. <br>
@@ -1022,14 +1022,14 @@ D.	$21\\times 2^{12} + 28$.
         topic: ["H.C.F. and L.C.M."],
         difficulty: 1,
         content: {
-          tc: `三個數式的 H.C.F. 及 L.C.M. 分別為 $xy^2z^3$ 及 $x^2y^4z^6$。 若第一個數式及第二個數式分別為 $xy^3z^6$ 及 $xy^2z^4$，則第三個數式為
+          tc: `三個數式的 H.C.F. 及 L.C.M. 分別為  $xy^2z^3$  及  $x^2y^4z^6$ 。 若第一個數式及第二個數式分別為  $xy^3z^6$  及  $xy^2z^4$ ，則第三個數式為
 <div class="q-mcopt">
 A.\t$xy^3z^3$。<br>
 B.\t$xy^4z^4$。<br>
 C.\t$x^2y^3z^4$。<br>
 D.\t$x^2y^4z^3$。
 </div>`,
-          en: `The H.C.F. and L.C.M. of three expressions are $xy^2z^3$ and $x^2y^4z^6$ respectively. If the first expression and the second expression are $xy^3z^6$ and $xy^2z^4$ respectively, then the third expression is
+          en: `The H.C.F. and L.C.M. of three expressions are  $xy^2z^3$  and  $x^2y^4z^6$  respectively. If the first expression and the second expression are  $xy^3z^6$  and  $xy^2z^4$  respectively, then the third expression is
 <div class="q-mcopt">
 A.	$xy^3z^3$. <br>
 B.	$xy^4z^4$. <br>
@@ -1203,7 +1203,7 @@ y \\le 7 \\[1.2ex]
 3x - 4y \\le 2 \\[1.2ex]
 6x + 13y \\ge 25
 \\end{cases}$<br>
-設 $R$ 為表示以上的不等式組的解之區域。 若 $(x, y)$ 為 $R$ 中的一點，則 $5x+4y+28$ 的最小值為
+設 $R$ 為表示以上的不等式組的解之區域。 若 $(x, y)$ 為 $R$ 中的一點，則  $5x+4y+28$  的最小值為
 <div class="q-mcopt">
 A.\t$1$。<br>
 B.\t$19$。<br>
@@ -1216,7 +1216,7 @@ y \\le 7 \\\\[1.2ex]
 3x - 4y \\le 2 \\\\[1.2ex]
 6x + 13y \\ge 25
 \\end{cases}$<br>
-Let $R$ be the region which represents the solution of the above system of inequalities. If $(x, y)$ is a point lying in $R$, then the least value of $5x+4y+28$ is
+Let $R$ be the region which represents the solution of the above system of inequalities. If $(x, y)$ is a point lying in $R$, then the least value of  $5x+4y+28$  is
 <div class="q-mcopt">
 A.	$1$. <br>
 B.	$19$. <br>
